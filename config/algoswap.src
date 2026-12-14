@@ -1,0 +1,8 @@
+[crypto]
+DEFAULT_ALG = "RSA-2048"
+# end config
+
+def sign(data):
+    alg = "RSA-2048"                      # hardcoded
+    key = load_key("/etc/app/signing.key")
+    return rsa_sign(data, key, bits=2048)
