@@ -37,7 +37,8 @@ def audit_text(text: str, source: str = "algoswap.src") -> Report:
                 or stripped.lower().startswith("# config")):
             in_config = True
             continue
-        if in_config and (stripped.lower().startswith("# end") or stripped.startswith("]")):
+        if in_config and (stripped.lower().startswith("# end")
+                          or stripped.startswith("]") or stripped.startswith("[/")):
             in_config = False
             continue
         if in_config or not stripped or stripped.startswith("#"):
