@@ -6,20 +6,28 @@
 
 ```bash
 cd algoswap
-python -m pip install -e .
+python -m pip install "algoswap @ git+https://github.com/xuange-hu/algoswap@v1"
 python -m algoswap --source config/algoswap.src
 python -m algoswap --source config/algoswap.src --format json
 python -m algoswap --source config/algoswap.src --fail-on high
 ```
 
-第一条命令节选输出：
+第一条命令输出：
 
 ```text
 algoswap report
   scanned   : 8
-  findings  : 3
-  [high] AS001 algoswap.src:6 algorithm literal in business logic
-             evidence: alg = "RSA-2048"
+  findings  : 5
+  [high    ] AS001 algoswap.src:6 algorithm literal in business logic
+             evidence: alg = "RSA-2048"                      # hardcoded
+  [high    ] AS002 algoswap.src:6 magic key size
+             evidence: alg = "RSA-2048"                      # hardcoded
+  [high    ] AS002 algoswap.src:8 magic key size
+             evidence: return rsa_sign(data, key, bits=2048)
+  [medium  ] AS003 algoswap.src:1 no crypto abstraction
+             evidence: no CryptoProvider/crypto_config/key_provider/import crypto token
+  [medium  ] AS004 algoswap.src:7 hardcoded key or certificate path
+             evidence: key = load_key("/etc/app/signing.key")
 ```
 
 ## 规则表
