@@ -1,5 +1,8 @@
 # algoswap
 
+
+[![ci](https://github.com/xuange-hu/algoswap/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/xuange-hu/algoswap/actions/workflows/ci.yml) [![v1](https://img.shields.io/badge/tag-v1-blue)](https://github.com/xuange-hu/algoswap/releases/tag/v1)
+
 **CSA 说得很直白:不要暂停后量子迁移,要练出「几个月内换掉算法」的能力。algoswap 找出写死在业务逻辑里的算法名和魔法密钥长度,量化迁移成本。** 零依赖 Python 3.10+；text/json 双出口共用同一份 Report；每条结论带可复核证据。
 
 ## 三步跑通
